@@ -8,5 +8,5 @@ coverage/
 !.env.example
 MONGODB-URI
 .mongo-test-*/
-data/
+/data/
 .aistudio/
