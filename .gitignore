@@ -9,3 +9,4 @@ coverage/
 MONGODB-URI
 .mongo-test-*/
 data/
+.aistudio/
