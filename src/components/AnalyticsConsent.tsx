@@ -26,7 +26,7 @@ export function AnalyticsConsent() {
     <aside
       role="dialog"
       aria-label="Analytics consent"
-      className="fixed z-[70] left-4 right-4 bottom-4 sm:left-auto sm:right-6 sm:max-w-md rounded-[28px] border border-white/15 bg-[#151414] shadow-2xl p-5 text-white"
+      className="fixed z-[70] left-4 right-4 bottom-4 sm:left-auto sm:right-6 sm:max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] border border-white/15 bg-[#151414] shadow-2xl p-5 text-white"
     >
       <p className="text-sm font-semibold mb-2">Optional analytics</p>
       <p className="text-xs text-white/65 leading-relaxed">

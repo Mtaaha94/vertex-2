@@ -34,6 +34,7 @@ export function Header() {
   useEffect(() => {
     setOpenDropdown(null);
     setMobileOpen(false);
+    setMobileAccordion(null);
     setSearchOpen(false);
   }, [location.pathname]);
 
@@ -411,6 +412,7 @@ export function Header() {
                   onClick={() =>
                     setMobileAccordion((prev) => (prev === 'services' ? null : 'services'))
                   }
+                  aria-expanded={mobileAccordion === 'services'}
                   className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white"
                 >
                   <span>Services</span>
@@ -442,7 +444,7 @@ export function Header() {
               </div>
 
               <div>
-                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'technology' ? null : 'technology'))} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
+                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'technology' ? null : 'technology'))} aria-expanded={mobileAccordion === 'technology'} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
                   <span>Technology</span><ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'technology' ? 'rotate-180' : ''}`} />
                 </button>
                 {mobileAccordion === 'technology' && (
@@ -454,7 +456,7 @@ export function Header() {
               </div>
 
               <div>
-                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'industries' ? null : 'industries'))} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
+                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'industries' ? null : 'industries'))} aria-expanded={mobileAccordion === 'industries'} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
                   <span>Industries</span><ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'industries' ? 'rotate-180' : ''}`} />
                 </button>
                 {mobileAccordion === 'industries' && (
@@ -466,7 +468,7 @@ export function Header() {
               </div>
 
               <div>
-                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'solutions' ? null : 'solutions'))} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
+                <button type="button" onClick={() => setMobileAccordion((prev) => (prev === 'solutions' ? null : 'solutions'))} aria-expanded={mobileAccordion === 'solutions'} className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white">
                   <span>Solutions</span><ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'solutions' ? 'rotate-180' : ''}`} />
                 </button>
                 {mobileAccordion === 'solutions' && (
@@ -483,6 +485,7 @@ export function Header() {
                   onClick={() =>
                     setMobileAccordion((prev) => (prev === 'projects' ? null : 'projects'))
                   }
+                  aria-expanded={mobileAccordion === 'projects'}
                   className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white"
                 >
                   <span>Projects</span>
@@ -526,6 +529,7 @@ export function Header() {
                   onClick={() =>
                     setMobileAccordion((prev) => (prev === 'insights' ? null : 'insights'))
                   }
+                  aria-expanded={mobileAccordion === 'insights'}
                   className="w-full flex items-center justify-between py-2.5 text-base font-medium text-white"
                 >
                   <span>Insights &amp; Resources</span>
@@ -597,7 +601,7 @@ export function Header() {
       {/* Edigitaal-style Search Popup Modal */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-start justify-center pt-24 px-5"
+          className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-start justify-center pt-24 px-5 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label={`Search ${BRAND.name}`}

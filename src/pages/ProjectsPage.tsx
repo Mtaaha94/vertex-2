@@ -44,7 +44,7 @@ export function ProjectsPage() {
                 key={category}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-11 px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategory === category
                     ? 'bg-[#88FF2A] text-black'
                     : 'bg-[#151414] border border-white/15 text-white/80 hover:border-[#88FF2A]'

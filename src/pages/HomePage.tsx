@@ -300,14 +300,14 @@ export function HomePage() {
                 </span>
               </div>
 
-              <h1 className="font-display uppercase tracking-[-0.03em] leading-[0.95]">
-                <span className="block text-[clamp(3rem,8.4vw,8.2rem)] font-medium text-white">
-                  Scalable
-                </span>
+              <div className="grid grid-cols-1 min-[600px]:max-[1479px]:grid-cols-[max-content_minmax(0,1fr)] gap-x-4 sm:gap-x-8">
+                <h1 className="col-span-full grid grid-cols-subgrid font-display uppercase tracking-[-0.03em] leading-[0.95]">
+                  <span className="col-span-full block text-[clamp(3rem,8.4vw,8.2rem)] font-medium text-white">
+                    Scalable
+                  </span>
 
-                <span className="mt-2 sm:mt-3 flex flex-wrap items-center gap-4 sm:gap-8">
                   {/* Signature Frosted Pill Badge inside Giant Title */}
-                  <span className="relative inline-flex items-center justify-center px-7 sm:px-11 py-3 sm:py-5 rounded-full bg-white/10 backdrop-blur-[30px] border border-white/25 text-[#88FF2A] text-[clamp(1.65rem,3.6vw,3.6rem)] font-medium tracking-[-0.02em] shadow-2xl">
+                  <span className="relative w-fit self-center mt-2 sm:mt-3 inline-flex items-center justify-center px-7 sm:px-11 py-3 sm:py-5 rounded-full bg-white/10 backdrop-blur-[30px] border border-white/25 text-[#88FF2A] text-[clamp(1.65rem,3.6vw,3.6rem)] font-medium tracking-[-0.02em] shadow-2xl">
                     <span
                       aria-hidden="true"
                       className="hidden sm:block absolute -inset-1.5 rounded-full border border-white/15 pointer-events-none"
@@ -315,28 +315,27 @@ export function HomePage() {
                     Digital
                   </span>
 
-                  <span className="ed-hero-gradient-text text-[clamp(3rem,8.4vw,8.2rem)] font-medium">
+                  <span className="min-[600px]:max-[1479px]:col-start-2 mt-2 sm:mt-3 ed-hero-gradient-text text-[clamp(3rem,8.4vw,8.2rem)] font-medium">
                     Products
                   </span>
-                </span>
-              </h1>
+                </h1>
 
-              {/* Indented Editorial Sub-Copy + CTA matching .hero-1 .content */}
-              <div className="mt-10 xl:mt-14 xl:ml-[235px] max-w-md space-y-6">
-                <p className="font-display text-lg sm:text-xl font-medium text-white leading-snug">
-                  {BRAND.heroHeadline}
-                </p>
-                <p className="text-base text-white/65 leading-relaxed">{BRAND.heroDescription}</p>
+                <div className="min-[600px]:max-[1479px]:col-start-2 mt-10 xl:mt-14 max-w-md space-y-6">
+                  <p className="font-display text-lg sm:text-xl font-medium text-white leading-snug">
+                    {BRAND.heroHeadline}
+                  </p>
+                  <p className="text-base text-white/65 leading-relaxed">{BRAND.heroDescription}</p>
 
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <ThemeButton label="Discuss Your Project" to="/start-a-project" />
-                  <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 px-6 h-12 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-[#88FF2A] hover:text-[#88FF2A] transition-colors whitespace-nowrap"
-                  >
-                    <span>Explore Work</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <ThemeButton label="Discuss Your Project" to="/start-a-project" />
+                    <Link
+                      to="/projects"
+                      className="inline-flex items-center gap-2 px-6 h-12 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-[#88FF2A] hover:text-[#88FF2A] transition-colors whitespace-nowrap"
+                    >
+                      <span>Explore Work</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -651,12 +650,14 @@ export function HomePage() {
                   aria-selected={servicePage === idx}
                   aria-label={`Show services group ${idx + 1}`}
                   onClick={() => setServicePage(idx)}
-                  className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                  className="w-11 h-11 inline-flex items-center justify-center cursor-pointer"
+                >
+                  <span className={`h-2.5 rounded-full transition-all ${
                     servicePage === idx
                       ? 'w-9 bg-[#88FF2A]'
-                      : 'w-2.5 bg-white/25 hover:bg-white/50'
-                  }`}
-                />
+                      : 'w-2.5 bg-white/25'
+                  }`} />
+                </button>
               ))}
             </div>
 
@@ -816,7 +817,7 @@ export function HomePage() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveProjectCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`min-h-11 px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       activeProjectCategory === cat
                         ? 'bg-[#88FF2A] text-black'
                         : 'bg-black border border-white/20 text-white/80 hover:border-[#88FF2A]'
@@ -833,7 +834,7 @@ export function HomePage() {
 
               <div
                 aria-hidden="true"
-                className="hidden xl:block ed-stroke-title ed-writing-vertical font-display text-[130px] font-bold uppercase tracking-[-0.04em] leading-none pt-6 opacity-40 select-none"
+                className="hidden xl:block absolute top-full left-0 mt-6 ed-stroke-title ed-writing-vertical font-display text-[130px] font-bold uppercase tracking-[-0.04em] leading-none opacity-40 select-none pointer-events-none"
               >
                 Case Studies
               </div>

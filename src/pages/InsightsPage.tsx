@@ -59,7 +59,7 @@ export function InsightsPage() {
                     setSelectedCategory(cat);
                     setPage(1);
                   }}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-11 px-4 py-2 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     selectedCategory === cat
                       ? 'bg-[#88FF2A] text-black'
                       : 'bg-[#151414] border border-white/15 text-white/80 hover:border-[#88FF2A]'
@@ -84,7 +84,7 @@ export function InsightsPage() {
                 }}
                 placeholder="Search articles..."
                 aria-label="Search insights articles"
-                className="w-full pl-11 pr-4 py-2.5 rounded-full bg-[#151414] border border-white/20 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#88FF2A]"
+                className="w-full min-h-11 pl-11 pr-4 py-2.5 rounded-full bg-[#151414] border border-white/20 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#88FF2A]"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ export function InsightsPage() {
                   type="button"
                   onClick={() => setPage(pageNumber)}
                   aria-current={pageNumber === currentPage ? 'page' : undefined}
-                  className={`w-10 h-10 rounded-full text-sm font-semibold tabular-nums transition-colors cursor-pointer ${
+                  className={`w-11 h-11 rounded-full text-sm font-semibold tabular-nums transition-colors cursor-pointer ${
                     pageNumber === currentPage
                       ? 'bg-[#88FF2A] text-black'
                       : 'bg-[#151414] border border-white/15 text-white hover:border-[#88FF2A]'

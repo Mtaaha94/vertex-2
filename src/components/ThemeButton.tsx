@@ -42,7 +42,7 @@ export function ThemeButton({
         <ArrowRight className="w-4 h-4" />
       </span>
       <span
-        className={`h-12 px-7 rounded-full inline-flex items-center justify-center text-sm font-semibold whitespace-nowrap shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-12 ${pillClasses}`}
+        className={`min-h-12 min-w-0 px-5 sm:px-7 py-2 rounded-full inline-flex items-center justify-center text-center text-sm font-semibold leading-snug transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-12 ${pillClasses}`}
       >
         {label}
       </span>
@@ -55,7 +55,7 @@ export function ThemeButton({
     </>
   );
 
-  const baseClass = `group inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#88FF2A] rounded-full pr-0 ${className}`;
+  const baseClass = `group inline-flex items-center max-w-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#88FF2A] rounded-full pr-0 ${className}`;
 
   if (to) {
     return (
