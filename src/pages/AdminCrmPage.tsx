@@ -1,5 +1,5 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { Lock, LogOut, RefreshCw } from 'lucide-react';
+import { Download, Eye, Lock, LogOut, Paperclip, RefreshCw } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { STATIC_ROUTE_SEO } from '../data/seo';
 import { SeoHead } from '../components/SeoHead';
@@ -11,6 +11,7 @@ interface LeadItem {
   referenceCode?: string;
   name: string;
   email: string;
+  phone?: string;
   company?: string;
   role?: string;
   service?: string;
@@ -18,10 +19,16 @@ interface LeadItem {
   engagementModel?: string;
   budgetRange?: string;
   timeline?: string;
+  projectDeadline?: string;
   message: string;
+  attachment?: { id: string; filename: string; mimeType: string; size: number };
   status: 'new' | 'reviewing' | 'qualified' | 'archived';
   notes?: string;
   createdAt: string;
+}
+
+function canPreview(attachment: LeadItem['attachment']): boolean {
+  return !!attachment && (attachment.mimeType === 'application/pdf' || attachment.mimeType === 'text/plain' || attachment.mimeType.startsWith('image/'));
 }
 
 export function AdminCrmPage() {
@@ -32,6 +39,7 @@ export function AdminCrmPage() {
   const [leads, setLeads] = useState<LeadItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [filterType, setFilterType] = useState<'all' | 'contact' | 'rfp'>('all');
+  const [attachmentError, setAttachmentError] = useState<string | null>(null);
 
   const fetchLeads = useCallback(async (authToken: string) => {
     setLoading(true);
@@ -110,6 +118,43 @@ export function AdminCrmPage() {
     }
     sessionStorage.removeItem('tav_admin_token');
     setToken('');
+  }
+
+  async function openAttachment(lead: LeadItem, view: boolean) {
+    if (!lead.attachment) return;
+    setAttachmentError(null);
+    const tab = view ? window.open('', '_blank') : null;
+    if (view && !tab) {
+      setAttachmentError('Allow pop-ups to preview this document.');
+      return;
+    }
+    try {
+      const res = await fetch(`/api/admin/leads/${encodeURIComponent(lead.id)}/attachment${view ? '?view=1' : ''}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) {
+        tab?.close();
+        sessionStorage.removeItem('tav_admin_token');
+        setToken('');
+        return;
+      }
+      if (!res.ok) throw new Error('Unable to open the attachment.');
+      const url = URL.createObjectURL(await res.blob());
+      if (view && tab) {
+        tab.location.href = url;
+      } else {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = lead.attachment.filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+      window.setTimeout(() => URL.revokeObjectURL(url), 300_000);
+    } catch {
+      tab?.close();
+      setAttachmentError('Unable to open the attachment. Please try again.');
+    }
   }
 
   const visibleLeads =
@@ -212,6 +257,8 @@ export function AdminCrmPage() {
                 ))}
               </div>
 
+              {attachmentError && <p role="alert" className="rounded-2xl border border-red-500/40 bg-red-950/60 p-4 text-sm text-red-200">{attachmentError}</p>}
+
               {loading ? (
                 <div className="bg-[#151414] border border-white/15 rounded-[28px] p-8 text-sm text-white/65">
                   Loading submissions...
@@ -258,6 +305,7 @@ export function AdminCrmPage() {
                             {[lead.company, lead.role].filter(Boolean).join(' · ')}
                           </p>
                         )}
+                        {lead.phone && <p className="text-xs text-white/65 mt-1">Phone: {lead.phone}</p>}
                       </div>
 
                       {lead.services && lead.services.length > 0 && (
@@ -269,6 +317,28 @@ export function AdminCrmPage() {
                       )}
 
                       <p className="text-sm text-white/75 leading-relaxed">{lead.message}</p>
+                      {lead.projectDeadline && <p className="text-xs text-white/65">Project deadline: {lead.projectDeadline}</p>}
+                      {lead.attachment && (
+                        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-[#151414] p-3 sm:p-4">
+                          <Paperclip className="h-5 w-5 shrink-0 text-[#88FF2A]" aria-hidden="true" />
+                          <button
+                            type="button"
+                            onClick={() => openAttachment(lead, canPreview(lead.attachment))}
+                            className="min-w-0 flex-1 break-all text-left text-sm text-white/85 underline-offset-4 hover:text-[#88FF2A] hover:underline"
+                            title="Open attachment"
+                          >
+                            {lead.attachment.filename} <span className="text-white/50">({(lead.attachment.size / 1024 / 1024).toFixed(1)} MB)</span>
+                          </button>
+                          {canPreview(lead.attachment) && (
+                            <button type="button" onClick={() => openAttachment(lead, true)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-semibold text-white hover:border-[#88FF2A]">
+                              <Eye className="h-4 w-4" aria-hidden="true" /> View
+                            </button>
+                          )}
+                          <button type="button" onClick={() => openAttachment(lead, false)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#88FF2A] px-4 text-xs font-semibold text-black hover:bg-white">
+                            <Download className="h-4 w-4" aria-hidden="true" /> Download
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

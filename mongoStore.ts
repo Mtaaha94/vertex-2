@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { MongoClient, type Collection } from 'mongodb';
+import { GridFSBucket, MongoClient, ObjectId, type Collection } from 'mongodb';
 import type { LeadRecord } from './server.ts';
 
 interface AdminSession {
@@ -19,6 +19,7 @@ let client: MongoClient | undefined;
 let leads: Collection<LeadRecord>;
 let sessions: Collection<AdminSession>;
 let attempts: Collection<LoginAttempt>;
+let attachmentBucket: GridFSBucket;
 
 export async function connectMongo(): Promise<void> {
   const uri = process.env.MONGODB_URI?.trim();
@@ -31,6 +32,7 @@ export async function connectMongo(): Promise<void> {
     leads = db.collection<LeadRecord>('leads');
     sessions = db.collection<AdminSession>('admin_sessions');
     attempts = db.collection<LoginAttempt>('admin_login_attempts');
+    attachmentBucket = new GridFSBucket(db, { bucketName: 'rfp_attachments' });
     await Promise.all([
       leads.createIndex({ id: 1 }, { unique: true }),
       sessions.createIndex({ tokenHash: 1 }, { unique: true }),
@@ -67,6 +69,19 @@ export function leadsCollection(): Collection<LeadRecord> {
 
 export async function readLeads(): Promise<LeadRecord[]> {
   return leadsCollection().find({}, { projection: { _id: 0 } }).sort({ createdAt: -1, id: -1 }).toArray();
+}
+
+export async function readLead(id: string): Promise<LeadRecord | null> {
+  return leadsCollection().findOne({ id }, { projection: { _id: 0 } });
+}
+
+export function rfpAttachmentBucket(): GridFSBucket {
+  if (!client) throw new Error('MongoDB is not connected.');
+  return attachmentBucket;
+}
+
+export async function deleteRfpAttachment(id: string): Promise<void> {
+  await rfpAttachmentBucket().delete(new ObjectId(id));
 }
 
 export async function insertLead(record: LeadRecord): Promise<boolean> {

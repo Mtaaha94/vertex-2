@@ -160,6 +160,20 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
       { name: 'Contact', path: '/contact' },
     ],
   },
+  '/thank-you/contact': {
+    path: '/thank-you/contact',
+    title: `Contact Submitted | ${BRAND.name}`,
+    description: 'Contact form confirmation and meeting booking.',
+    noindex: true,
+    robotsDirective: 'noindex, nofollow',
+  },
+  '/thank-you/rfp': {
+    path: '/thank-you/rfp',
+    title: `Project Brief Submitted | ${BRAND.name}`,
+    description: 'Project brief confirmation and optional discovery call booking.',
+    noindex: true,
+    robotsDirective: 'noindex, nofollow',
+  },
   '/start-a-project': {
     path: '/start-a-project',
     title: `Start a Project | Request Proposal | ${BRAND.name}`,

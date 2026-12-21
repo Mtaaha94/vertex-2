@@ -126,12 +126,47 @@ test('MongoDB persists leads, sessions and login throttling across restarts; mig
     assert.equal(patched.response.status, 200);
     assert.equal(patched.body.lead.status, 'qualified');
 
+    const documentBytes = Buffer.from('%PDF-1.4\nTest project brief\n%%EOF\n');
+    const documentForm = new FormData();
+    for (const [key, value] of Object.entries({
+      name: 'Attachment Test', email: 'attachment@example.invalid', summary: 'Project brief with a document attached',
+      services: JSON.stringify(['Web Application Development']), engagementModel: 'Dedicated Team',
+    })) documentForm.append(key, value);
+    documentForm.append('attachment', new Blob([documentBytes], { type: 'application/pdf' }), 'brief.pdf');
+    const uploaded = await fetchJson(`${base}/api/rfp`, { method: 'POST', body: documentForm });
+    assert.equal(uploaded.response.status, 201);
+    const attachmentPath = `${base}/api/admin/leads/${uploaded.body.id}/attachment`;
+    assert.equal((await fetch(attachmentPath)).status, 401);
+    const viewed = await fetch(`${attachmentPath}?view=1`, { headers: auth });
+    assert.equal(viewed.status, 200);
+    assert.match(viewed.headers.get('content-disposition'), /^inline;/);
+    assert.deepEqual(Buffer.from(await viewed.arrayBuffer()), documentBytes);
+    const downloaded = await fetch(attachmentPath, { headers: auth });
+    assert.equal(downloaded.status, 200);
+    assert.match(downloaded.headers.get('content-disposition'), /^attachment;/);
+    assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()), documentBytes);
+    leads = await fetchJson(`${base}/api/admin/leads`, { headers: auth });
+    assert.equal(leads.body.leads.find((lead) => lead.id === uploaded.body.id).attachment.filename, 'brief.pdf');
+
+    const oversizedForm = new FormData();
+    oversizedForm.append('name', 'Oversized Test');
+    oversizedForm.append('email', 'oversized@example.invalid');
+    oversizedForm.append('summary', 'Project brief with oversized document');
+    oversizedForm.append('attachment', new Blob([Buffer.alloc(50 * 1024 * 1024 + 1)], { type: 'application/pdf' }), 'oversized.pdf');
+    const oversized = await fetchJson(`${base}/api/rfp`, { method: 'POST', body: oversizedForm });
+    assert.equal(oversized.response.status, 413);
+    assert.equal(await database.db(dbName).collection('leads').countDocuments({ email: 'oversized@example.invalid' }), 0);
+    assert.equal(await database.db(dbName).collection('rfp_attachments.files').countDocuments({}), 1);
+
     await stop(app);
     app = spawnApp(uri, dbName, appPort);
     await waitUntil(async () => (await fetch(`${base}/health`)).status === 200);
     leads = await fetchJson(`${base}/api/admin/leads`, { headers: auth });
     assert.equal(leads.response.status, 200);
     assert.equal(leads.body.leads.find((lead) => lead.id === contactResult.body.id).notes, 'Mongo update');
+    const persistedDocument = await fetch(`${base}/api/admin/leads/${uploaded.body.id}/attachment`, { headers: auth });
+    assert.equal(persistedDocument.status, 200);
+    assert.deepEqual(Buffer.from(await persistedDocument.arrayBuffer()), documentBytes);
 
     for (let i = 0; i < 5; i++) {
       await fetch(`${base}/api/admin/login`, {

@@ -4,6 +4,7 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { ObjectId } from 'mongodb';
 import { fileURLToPath } from 'node:url';
 import { BRAND } from './src/config/brand.ts';
 import { STATIC_ROUTE_SEO, type RouteSeoMeta } from './src/data/seo.ts';
@@ -14,7 +15,9 @@ import { INSIGHTS } from './src/data/insights.ts';
 import { INDUSTRIES } from './src/data/industries.ts';
 import { TEAM_MEMBERS } from './src/data/team.ts';
 import { renderRouteBodyHtml } from './src/data/ssrHtml.ts';
-import { connectMongo, isMongoHealthy, readLeads, insertLead, updateLead, createSession, hasSession, deleteSession, getLoginAttempt, recordFailedLogin, clearLoginAttempt } from './mongoStore.ts';
+import { connectMongo, isMongoHealthy, readLeads, readLead, insertLead, updateLead, rfpAttachmentBucket, deleteRfpAttachment, createSession, hasSession, deleteSession, getLoginAttempt, recordFailedLogin, clearLoginAttempt } from './mongoStore.ts';
+import { AttachmentUploadError, parseRfpMultipart, type RfpAttachment } from './rfpAttachments.ts';
+import { sendLeadNotifications } from './leadMail.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -95,6 +98,7 @@ export interface LeadRecord {
   referenceCode?: string;
   name: string;
   email: string;
+  phone?: string;
   company?: string;
   role?: string;
   service?: string;
@@ -102,7 +106,9 @@ export interface LeadRecord {
   engagementModel?: string;
   budgetRange?: string;
   timeline?: string;
+  projectDeadline?: string;
   message: string;
+  attachment?: RfpAttachment;
   status: 'new' | 'reviewing' | 'qualified' | 'archived';
   notes?: string;
   createdAt: string;
@@ -389,6 +395,7 @@ async function startServer(): Promise<void> {
           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
           "font-src 'self' https://fonts.gstatic.com data:",
           "img-src 'self' data: https:",
+          "frame-src 'self' https://calendar.google.com",
           "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
         ].join('; ')
       );
@@ -478,6 +485,13 @@ async function startServer(): Promise<void> {
       timestamp: new Date().toISOString(),
     });
   });
+  app.get('/api/booking-config', (_req, res) => {
+    res.json({
+      contactBookingUrl: process.env.CONTACT_BOOKING_URL || '',
+      contactBookingEmbedUrl: process.env.CONTACT_BOOKING_EMBED_URL || '',
+      rfpBookingUrl: process.env.RFP_BOOKING_URL || '',
+    });
+  });
   app.get('/health', async (_req, res) => {
     const healthy = await isMongoHealthy();
     res.status(healthy ? 200 : 503).json({ ok: healthy, status: healthy ? 'healthy' : 'unhealthy' });
@@ -485,7 +499,7 @@ async function startServer(): Promise<void> {
 
   app.post('/api/contact', async (req, res) => {
     try {
-      const { name, email, company, service, message } = req.body ?? {};
+      const { name, email, phone, company, service, message } = req.body ?? {};
       if (typeof name !== 'string' || name.trim().length < 2) {
         res.status(400).json({ ok: false, error: 'Please provide your full name.' });
         return;
@@ -508,6 +522,7 @@ async function startServer(): Promise<void> {
         type: 'contact',
         name: name.trim(),
         email: email.trim().toLowerCase(),
+        phone: typeof phone === 'string' ? phone.trim() : undefined,
         company: typeof company === 'string' ? company.trim() : undefined,
         service: typeof service === 'string' ? service.trim() : undefined,
         message: message.trim(),
@@ -517,9 +532,14 @@ async function startServer(): Promise<void> {
       };
       if (!await insertLead(record)) throw new DuplicateLeadError();
 
+      const delivery = await sendLeadNotifications(record, process.env.PUBLIC_SITE_URL?.replace(/\/$/, '') || resolveBaseUrl(req))
+        .catch(() => ({ customerSent: false, internalSent: false }));
+
       res.status(201).json({
         ok: true,
         id: record.id,
+        emailSent: delivery.customerSent,
+        internalEmailSent: delivery.internalSent,
         message: `Thank you. Your inquiry has been logged for ${BRAND.name} engineering review.`,
       });
     } catch (error) {
@@ -535,28 +555,36 @@ async function startServer(): Promise<void> {
   });
 
   app.post('/api/rfp', async (req, res) => {
+    let attachment: RfpAttachment | undefined;
     try {
+      const multipart = req.is('multipart/form-data') ? await parseRfpMultipart(req) : null;
+      attachment = multipart?.attachment;
       const {
         name,
         email,
+        phone,
         company,
         role,
         services,
         engagementModel,
         budgetRange,
         timeline,
+        projectDeadline,
         summary,
-      } = req.body ?? {};
+      } = multipart ? { ...multipart.fields, services: JSON.parse(multipart.fields.services || '[]') } : req.body ?? {};
 
       if (typeof name !== 'string' || name.trim().length < 2) {
+        if (attachment) await deleteRfpAttachment(attachment.id);
         res.status(400).json({ ok: false, error: 'Please enter your name.' });
         return;
       }
       if (typeof email !== 'string' || !isValidEmail(email)) {
+        if (attachment) await deleteRfpAttachment(attachment.id);
         res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
         return;
       }
       if (typeof summary !== 'string' || summary.trim().length < 15) {
+        if (attachment) await deleteRfpAttachment(attachment.id);
         res.status(400).json({
           ok: false,
           error: 'Please describe your project goals and technical scope (at least 15 characters).',
@@ -574,6 +602,7 @@ async function startServer(): Promise<void> {
         referenceCode,
         name: name.trim(),
         email: email.trim().toLowerCase(),
+        phone: typeof phone === 'string' ? phone.trim() : undefined,
         company: typeof company === 'string' ? company.trim() : undefined,
         role: typeof role === 'string' ? role.trim() : undefined,
         services: Array.isArray(services)
@@ -582,20 +611,32 @@ async function startServer(): Promise<void> {
         engagementModel: typeof engagementModel === 'string' ? engagementModel.trim() : undefined,
         budgetRange: typeof budgetRange === 'string' ? budgetRange.trim() : undefined,
         timeline: typeof timeline === 'string' ? timeline.trim() : undefined,
+        projectDeadline: typeof projectDeadline === 'string' ? projectDeadline.trim() : undefined,
         message: summary.trim(),
+        attachment,
         status: 'new',
         createdAt: now,
         updatedAt: now,
       };
       if (!await insertLead(record)) throw new DuplicateLeadError();
 
+      const delivery = await sendLeadNotifications(record, process.env.PUBLIC_SITE_URL?.replace(/\/$/, '') || resolveBaseUrl(req))
+        .catch(() => ({ customerSent: false, internalSent: false }));
+
       res.status(201).json({
         ok: true,
         id: record.id,
         referenceCode,
+        emailSent: delivery.customerSent,
+        internalEmailSent: delivery.internalSent,
         message: `Project brief ${referenceCode} received by ${BRAND.name}.`,
       });
     } catch (error) {
+      if (attachment) await deleteRfpAttachment(attachment.id).catch(() => undefined);
+      if (error instanceof AttachmentUploadError) {
+        res.status(error.status).json({ ok: false, error: error.message });
+        return;
+      }
       if (error instanceof DuplicateLeadError) {
         res.status(409).json({
           ok: false,
@@ -655,6 +696,32 @@ async function startServer(): Promise<void> {
       res.json({ ok: true, leads });
     } catch {
       res.status(500).json({ ok: false, error: 'Unable to load lead records.' });
+    }
+  });
+
+  app.get('/api/admin/leads/:id/attachment', requireAdminAuth, async (req, res) => {
+    try {
+      const lead = await readLead(req.params.id);
+      if (!lead?.attachment || !ObjectId.isValid(lead.attachment.id)) {
+        res.status(404).json({ ok: false, error: 'Attachment not found.' });
+        return;
+      }
+      const fileId = new ObjectId(lead.attachment.id);
+      const bucket = rfpAttachmentBucket();
+      const storedFile = await bucket.find({ _id: fileId }).next();
+      if (!storedFile) {
+        res.status(404).json({ ok: false, error: 'Attachment not found.' });
+        return;
+      }
+      const mimeType = lead.attachment.mimeType;
+      const previewable = mimeType === 'application/pdf' || mimeType === 'text/plain' || mimeType.startsWith('image/');
+      const disposition = req.query.view === '1' && previewable ? 'inline' : 'attachment';
+      res.setHeader('Content-Type', previewable ? mimeType : 'application/octet-stream');
+      res.setHeader('Content-Length', String(storedFile.length));
+      res.setHeader('Content-Disposition', `${disposition}; filename*=UTF-8''${encodeURIComponent(lead.attachment.filename)}`);
+      bucket.openDownloadStream(fileId).on('error', () => res.destroy()).pipe(res);
+    } catch {
+      if (!res.headersSent) res.status(500).json({ ok: false, error: 'Unable to open attachment.' });
     }
   });
 

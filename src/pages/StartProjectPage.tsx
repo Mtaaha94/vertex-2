@@ -1,6 +1,6 @@
 import { FormEvent, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { AlertCircle, ArrowLeft, CheckCircle2, Paperclip, X } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { STATIC_ROUTE_SEO } from '../data/seo';
 import { SERVICES } from '../data/services';
@@ -25,7 +25,11 @@ const BUDGET_RANGES = [
   '$250k+ Enterprise Program',
 ];
 
+const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
+const ATTACHMENT_TYPES = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.png,.jpg,.jpeg,.webp';
+
 export function StartProjectPage() {
+  const navigate = useNavigate();
   const seo = STATIC_ROUTE_SEO['/start-a-project'];
   const [searchParams] = useSearchParams();
   const initialModel = searchParams.get('model') || ENGAGEMENT_MODELS[0].title;
@@ -41,10 +45,14 @@ export function StartProjectPage() {
   const [engagementModel, setEngagementModel] = useState(initialModel);
   const [timeline, setTimeline] = useState(TIMELINE_OPTIONS[1]);
   const [budgetRange, setBudgetRange] = useState(BUDGET_RANGES[1]);
+  const [projectDeadline, setProjectDeadline] = useState('');
   const [summary, setSummary] = useState('');
+  const [attachment, setAttachment] = useState<File | null>(null);
+  const attachmentInput = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
 
@@ -68,6 +76,25 @@ export function StartProjectPage() {
     );
   }
 
+  function chooseAttachment(file: File | undefined) {
+    if (!file) return;
+    const extension = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+    if (!ATTACHMENT_TYPES.split(',').includes(extension)) {
+      setAttachment(null);
+      setError('Use a PDF, Word, Excel, PowerPoint, text, or image file.');
+      if (attachmentInput.current) attachmentInput.current.value = '';
+      return;
+    }
+    if (file.size > MAX_ATTACHMENT_BYTES) {
+      setAttachment(null);
+      setError('The attachment must be 50 MB or smaller.');
+      if (attachmentInput.current) attachmentInput.current.value = '';
+      return;
+    }
+    setAttachment(file);
+    setError(null);
+  }
+
   function handleNextStep() {
     setError(null);
     if (step === 1 && selectedServices.length === 0) {
@@ -83,36 +110,44 @@ export function StartProjectPage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    const formValues = new FormData(e.currentTarget as HTMLFormElement);
+    const submittedName = String(formValues.get('name') || name).trim();
+    const submittedEmail = String(formValues.get('email') || email).trim();
     trackAnalyticsEvent('rfp_form_submit');
     setError(null);
 
-    if (name.trim().length < 2) {
+    if (submittedName.length < 2) {
       trackAnalyticsEvent('rfp_form_error', { error_type: 'name_validation' });
       setError('Please enter your full name.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submittedEmail)) {
       trackAnalyticsEvent('rfp_form_error', { error_type: 'email_validation' });
       setError('Please enter a valid work email address.');
+      return;
+    }
+    if (attachment && attachment.size > MAX_ATTACHMENT_BYTES) {
+      setError('The attachment must be 50 MB or smaller.');
       return;
     }
 
     setSubmitting(true);
     try {
+      const payload = {
+        name: submittedName, email: submittedEmail, phone, company, role, services: selectedServices,
+        engagementModel, budgetRange, timeline, projectDeadline, summary,
+      };
+      const formData = new FormData();
+      if (attachment) {
+        for (const [key, value] of Object.entries(payload)) {
+          formData.append(key, Array.isArray(value) ? JSON.stringify(value) : value);
+        }
+        formData.append('attachment', attachment);
+      }
       const res = await fetch('/api/rfp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          company,
-          role,
-          services: selectedServices,
-          engagementModel,
-          budgetRange,
-          timeline,
-          summary,
-        }),
+        headers: attachment ? undefined : { 'Content-Type': 'application/json' },
+        body: attachment ? formData : JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -122,6 +157,7 @@ export function StartProjectPage() {
       }
       setConfirmation({ id: data.id, referenceCode: data.referenceCode });
       trackAnalyticsEvent('rfp_form_success');
+      navigate('/thank-you/rfp', { state: { submitted: true, emailSent: data.emailSent, reference: data.referenceCode } });
     } catch {
       trackAnalyticsEvent('rfp_form_error', { error_type: 'network' });
       setError('Network error while submitting your project brief. Please try again.');
@@ -166,6 +202,10 @@ export function StartProjectPage() {
                     setStep(1);
                     setSelectedServices([]);
                     setSummary('');
+                    setProjectDeadline('');
+                    setPhone('');
+                    setAttachment(null);
+                    if (attachmentInput.current) attachmentInput.current.value = '';
                   }}
                 />
               </div>
@@ -330,6 +370,11 @@ export function StartProjectPage() {
                     </div>
 
                     <div>
+                      <label htmlFor="rfp-deadline" className="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2.5">Project Deadline (Optional)</label>
+                      <input id="rfp-deadline" type="date" value={projectDeadline} onChange={(event) => setProjectDeadline(event.target.value)} className="w-full px-5 py-3.5 rounded-2xl bg-black border border-white/20 text-sm text-white focus:outline-none focus:border-[#88FF2A] transition-colors" />
+                    </div>
+
+                    <div>
                       <label
                         htmlFor="rfp-summary"
                         className="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2.5"
@@ -344,6 +389,34 @@ export function StartProjectPage() {
                         placeholder="Describe your product vision, core workflows, integrations, or legacy challenges..."
                         className="w-full px-5 py-4 rounded-2xl bg-black border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#88FF2A] transition-colors"
                       />
+                    </div>
+
+                    <div>
+                      <label htmlFor="rfp-attachment" className="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2.5">
+                        Project Document (Optional)
+                      </label>
+                      <input
+                        ref={attachmentInput}
+                        id="rfp-attachment"
+                        type="file"
+                        accept={ATTACHMENT_TYPES}
+                        onChange={(event) => chooseAttachment(event.target.files?.[0])}
+                        className="sr-only peer"
+                      />
+                      <label htmlFor="rfp-attachment" className="inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-white/20 bg-black px-5 py-3 text-sm font-semibold text-white hover:border-[#88FF2A] peer-focus-visible:border-[#88FF2A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#88FF2A]">
+                        <Paperclip className="h-5 w-5 text-[#88FF2A]" aria-hidden="true" />
+                        <span>{attachment ? 'Change Attachment' : 'Attach Document'}</span>
+                      </label>
+                      <p className="mt-2 text-xs text-white/55">PDF, Word, Excel, PowerPoint, text, or image. Maximum 50 MB.</p>
+                      {attachment && (
+                        <div className="mt-3 flex max-w-full items-center gap-3 rounded-2xl border border-white/15 bg-black px-4 py-3 text-sm">
+                          <Paperclip className="h-4 w-4 shrink-0 text-[#88FF2A]" aria-hidden="true" />
+                          <span className="min-w-0 flex-1 truncate" title={attachment.name}>{attachment.name} ({(attachment.size / 1024 / 1024).toFixed(1)} MB)</span>
+                          <button type="button" aria-label="Remove attachment" onClick={() => { setAttachment(null); if (attachmentInput.current) attachmentInput.current.value = ''; }} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full hover:bg-white/10">
+                            <X className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
@@ -376,6 +449,7 @@ export function StartProjectPage() {
                         </label>
                         <input
                           id="rfp-name"
+                        name="name"
                           type="text"
                           required
                           value={name}
@@ -394,6 +468,7 @@ export function StartProjectPage() {
                         </label>
                         <input
                           id="rfp-email"
+                        name="email"
                           type="email"
                           required
                           value={email}
@@ -402,6 +477,11 @@ export function StartProjectPage() {
                           className="w-full px-5 py-3.5 rounded-2xl bg-black border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#88FF2A] transition-colors"
                         />
                       </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="rfp-phone" className="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2.5">Phone (Optional)</label>
+                      <input id="rfp-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+1 555 123 4567" className="w-full px-5 py-3.5 rounded-2xl bg-black border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#88FF2A] transition-colors" />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -449,6 +529,8 @@ export function StartProjectPage() {
                         <strong className="text-white">Services:</strong>{' '}
                         {selectedServices.join(', ')}
                       </p>
+                      {attachment && <p className="text-white/75"><strong className="text-white">Attachment:</strong> {attachment.name}</p>}
+                      {projectDeadline && <p className="text-white/75"><strong className="text-white">Project deadline:</strong> {projectDeadline}</p>}
                       <p className="text-white/75">
                         <strong className="text-white">Model:</strong> {engagementModel} ·{' '}
                         <strong className="text-white">Timeline:</strong> {timeline} ·{' '}

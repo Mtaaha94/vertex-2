@@ -15,6 +15,7 @@ import { FaqPage } from './pages/FaqPage';
 import { InsightsPage } from './pages/InsightsPage';
 import { InsightDetailPage } from './pages/InsightDetailPage';
 import { ContactPage } from './pages/ContactPage';
+import { FormThankYouPage } from './pages/FormThankYouPage';
 import { StartProjectPage } from './pages/StartProjectPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -57,6 +58,8 @@ export default function App() {
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/insights/:slug" element={<InsightDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/thank-you/contact" element={<FormThankYouPage kind="contact" />} />
+          <Route path="/thank-you/rfp" element={<FormThankYouPage kind="rfp" />} />
           <Route path="/start-a-project" element={<StartProjectPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

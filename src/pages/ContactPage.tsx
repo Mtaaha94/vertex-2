@@ -1,5 +1,5 @@
 import { FormEvent, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, Globe2, MessageSquareCode } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { STATIC_ROUTE_SEO } from '../data/seo';
@@ -11,9 +11,11 @@ import { ThemeButton } from '../components/ThemeButton';
 import { trackAnalyticsEvent } from '../data/analytics';
 
 export function ContactPage() {
+  const navigate = useNavigate();
   const seo = STATIC_ROUTE_SEO['/contact'];
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
@@ -32,15 +34,18 @@ export function ContactPage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    const formValues = new FormData(e.currentTarget as HTMLFormElement);
+    const submittedName = String(formValues.get('name') || name).trim();
+    const submittedEmail = String(formValues.get('email') || email).trim();
     trackAnalyticsEvent('contact_form_submit');
     setError(null);
 
-    if (name.trim().length < 2) {
+    if (submittedName.length < 2) {
       trackAnalyticsEvent('contact_form_error', { error_type: 'name_validation' });
       setError('Please enter your full name.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submittedEmail)) {
       trackAnalyticsEvent('contact_form_error', { error_type: 'email_validation' });
       setError('Please enter a valid work email address.');
       return;
@@ -56,7 +61,7 @@ export function ContactPage() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, company, service, message }),
+        body: JSON.stringify({ name: submittedName, email: submittedEmail, phone, company, service, message }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -66,8 +71,10 @@ export function ContactPage() {
       }
       setSuccessId(data.id);
       trackAnalyticsEvent('contact_form_success');
+      navigate('/thank-you/contact', { state: { submitted: true, emailSent: data.emailSent, reference: data.id } });
       setName('');
       setEmail('');
+      setPhone('');
       setCompany('');
       setService('');
       setMessage('');
@@ -212,6 +219,7 @@ export function ContactPage() {
                       </label>
                       <input
                         id="contact-name"
+                        name="name"
                         type="text"
                         required
                         value={name}
@@ -230,6 +238,7 @@ export function ContactPage() {
                       </label>
                       <input
                         id="contact-email"
+                        name="email"
                         type="email"
                         required
                         value={email}
@@ -281,6 +290,11 @@ export function ContactPage() {
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-white/75 mb-2.5">Phone (Optional)</label>
+                    <input id="contact-phone" name="phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+1 555 123 4567" className="w-full px-5 py-3.5 rounded-2xl bg-black border border-white/20 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#88FF2A] transition-colors" />
                   </div>
 
                   <div>
