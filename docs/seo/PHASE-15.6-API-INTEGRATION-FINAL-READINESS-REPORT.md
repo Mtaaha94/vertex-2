@@ -1,0 +1,11 @@
+# Phase 15.6 — API Integration final readiness report
+
+**Completed:** 2026-12-16. **State:** Verified image asset is ready for a future article release; the Business API Integration article remains an unpublished editorial draft.
+
+The exact owner-supplied inline PNG was preserved at `docs/seo/assets/business-api-integration-development-guide-source.png` and converted without cropping to `public/images/insights/business-api-integration-development-guide.webp`. Both files decode as RGB **1672 × 941**. The original is **2,008,686 bytes**, SHA-256 `47dedabce84144f0f5b6ff47c233d211e579a4f887083bc8e2664ac192f30589`; the WebP is **112,300 bytes**, SHA-256 `d8d74e1c3471f86bf93a9da2b00df740f20e96588db7a81ed217bfae59bc4c4f`. The inline attachment did not expose its original filename. The [image integration](PHASE-15.6-API-INTEGRATION-IMAGE-INTEGRATION-REPORT.md) and [asset verification](PHASE-15.6-API-INTEGRATION-IMAGE-ASSET-VERIFICATION.md) reports document composition, conversion and descriptive alt text.
+
+The draft metadata alone now points to the real public asset. No live `InsightArticle.featuredImage` was set because the article was not added to `INSIGHTS`. Build output copied the WebP byte-for-byte, and the temporary production server returned HTTP **200** with `image/webp`; the served bytes decoded and matched the verified hash. Renderer tests **8/8**, lint, build and the Article 01 publication regression check all passed. The proposed article route still returned **404**, and the slug remained absent from the insights index and sitemap. See the [build and regression report](PHASE-15.6-API-INTEGRATION-BUILD-AND-REGRESSION-REPORT.md).
+
+No image blocker remains. The [updated owner register](PHASE-15.6-API-INTEGRATION-UPDATED-OWNER-APPROVAL-REGISTER.md) leaves article content, title/description, category, CTA/links, actual publication date, live `INSIGHTS` addition, publication and separate deployment decisions pending. The owner should review those items and explicitly authorize a later publication phase if desired. No publication date was invented; no article, route, sitemap entry or article schema was published or deployed.
+
+**Verdict: `IMAGE INTEGRATED AND VERIFIED — ARTICLE STILL UNPUBLISHED`**
