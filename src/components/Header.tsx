@@ -105,7 +105,7 @@ export function Header() {
             aria-label={`${BRAND.wordmark} Home`}
           >
             <span className="block h-10 w-[33px] shrink-0 overflow-hidden" aria-hidden="true">
-              <img src="/Appvertex.png" alt="" className="block h-10 w-auto max-w-none" />
+              <img src="/Appvertex-240.png" alt="" width="120" height="40" className="block h-10 w-auto max-w-none" />
             </span>
             <span className="font-display text-xl font-bold tracking-tight">{BRAND.wordmark}</span>
           </Link>

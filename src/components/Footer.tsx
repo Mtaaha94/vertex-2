@@ -18,7 +18,7 @@ export function Footer() {
           <div className="py-14 lg:py-20 border-b border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <Link to="/" className="inline-flex items-center gap-3 text-white self-start" aria-label={`${BRAND.wordmark} Home`}>
               <span className="block h-10 w-[33px] shrink-0 overflow-hidden" aria-hidden="true">
-                <img src="/Appvertex.png" alt="" className="block h-10 w-auto max-w-none" />
+                <img src="/Appvertex-240.png" alt="" width="120" height="40" loading="lazy" className="block h-10 w-auto max-w-none" />
               </span>
               <span className="font-display text-2xl font-bold tracking-tight">{BRAND.wordmark}</span>
             </Link>

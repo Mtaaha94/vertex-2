@@ -108,6 +108,9 @@ function renderFooterHtml(): string {
 }
 
 function renderHomeMain(): string {
+  const heroSrcSet = '/images/hero-engineering-studio-720.webp 720w, /images/hero-engineering-studio-960.webp 960w, /images/hero-engineering-studio.webp 1376w';
+  const heroSizes = '(min-width: 1280px) 420px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)';
+  const heroAlt = `${BRAND.name} software engineering environment and architecture workstation`;
   const servicesHtml = SERVICES.map(
     (s) =>
       `<li><a href="/services/${esc(s.slug)}">${esc(s.title)}</a>: ${esc(s.summary)}</li>`
@@ -128,11 +131,25 @@ function renderHomeMain(): string {
   ).join('');
 
   return `<main>
-  <section>
-    <h1>Scalable Digital Products — ${esc(BRAND.heroHeadline)}</h1>
-    <p>${esc(BRAND.heroDescription)}</p>
-    <p>${esc(BRAND.name)} is a global software engineering and digital product partner serving CTOs, founders, and enterprise technology teams across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and global markets.</p>
-    <p><a href="/start-a-project">Discuss Your Project</a> | <a href="/projects">Explore Work</a></p>
+  <section class="relative overflow-hidden bg-black text-white pt-14 pb-20 lg:py-28">
+    <div class="relative max-w-[1380px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 xl:grid-cols-12 items-center gap-10 xl:gap-0">
+        <div class="xl:col-span-9 relative z-20">
+          <h1>Scalable Digital Products — ${esc(BRAND.heroHeadline)}</h1>
+          <p>${esc(BRAND.heroDescription)}</p>
+          <p>${esc(BRAND.name)} is a global software engineering and digital product partner serving CTOs, founders, and enterprise technology teams across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and global markets.</p>
+          <p><a href="/start-a-project">Discuss Your Project</a> | <a href="/projects">Explore Work</a></p>
+        </div>
+        <div class="xl:col-span-3 xl:-ml-44 relative z-10">
+          <div class="relative rounded-[28px] overflow-hidden border border-white/15 aspect-[4/5] xl:h-[560px] xl:w-[420px] max-w-full bg-[#151414]" style="aspect-ratio:4/5;overflow:hidden">
+            <picture class="block w-full h-full">
+              <source srcset="${heroSrcSet}" sizes="${heroSizes}" type="image/webp" />
+              <img src="/images/hero-engineering-studio.webp" sizes="${heroSizes}" alt="${esc(heroAlt)}" width="1376" height="768" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-cover" style="display:block;width:100%;height:100%;object-fit:cover" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   <section>
     <h2>Software Engineering Services</h2>

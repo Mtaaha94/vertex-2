@@ -151,8 +151,12 @@ function buildHeadInjection(seo: RouteSeoMeta, baseUrl: string): string {
   const schemaGraph = buildSeoSchemaGraph(seo, baseUrl);
   const robotsContent = seo.robotsDirective || (seo.noindex ? 'noindex, nofollow' : 'index, follow');
   const robotsTag = `<meta name="robots" content="${escapeHtml(robotsContent)}" />`;
+  const homeHeroPreload = canonicalPath === '/'
+    ? '<link rel="preload" as="image" type="image/webp" media="(max-width: 639px)" href="/images/hero-engineering-studio-720.webp" imagesrcset="/images/hero-engineering-studio-720.webp 720w, /images/hero-engineering-studio-960.webp 960w, /images/hero-engineering-studio.webp 1376w" imagesizes="(min-width: 1280px) 420px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" fetchpriority="high" />'
+    : '';
 
   return [
+    homeHeroPreload,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:locale" content="en_US" />`,
@@ -164,7 +168,7 @@ function buildHeadInjection(seo: RouteSeoMeta, baseUrl: string): string {
     `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`,
     robotsTag,
     `<script id="tav-structured-data" type="application/ld+json" data-tav-seo="true" data-seo-path="${escapeHtml(canonicalPath)}">${JSON.stringify(schemaGraph).replace(/</g, '\\u003c')}</script>`,
-  ].join('\n    ');
+  ].filter(Boolean).join('\n    ');
 }
 
 function injectSeoIntoHtml(html: string, seo: RouteSeoMeta, baseUrl: string): string {

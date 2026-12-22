@@ -1,5 +1,4 @@
 import heroStudioJpg from '../assets/images/hero-engineering-studio.jpg';
-import heroStudioWebp from '../assets/images/hero-engineering-studio.webp';
 import aboutCollaborationJpg from '../assets/images/about-architecture-collaboration.jpg';
 import aboutCollaborationWebp from '../assets/images/about-architecture-collaboration.webp';
 import aboutArchitectureJpg from '../assets/images/about-studio-architecture.jpg';
@@ -30,7 +29,9 @@ export interface MediaAsset {
 export const SITE_MEDIA = {
   heroStudio: {
     src: heroStudioJpg,
-    webpSrc: heroStudioWebp,
+    webpSrc: '/images/hero-engineering-studio.webp',
+    webpSrcSet: '/images/hero-engineering-studio-720.webp 720w, /images/hero-engineering-studio-960.webp 960w, /images/hero-engineering-studio.webp 1376w',
+    sizes: '(min-width: 1280px) 420px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)',
     width: 1376,
     height: 768,
   } satisfies MediaAsset,

@@ -31,12 +31,11 @@ import {
 import { getInsightMedia, SITE_MEDIA } from '../data/media';
 import { SeoHead } from '../components/SeoHead';
 import { MediaFrame } from '../components/MediaFrame';
-import { ServiceIcon } from '../components/ServiceIcon';
+import { ServiceArtwork } from '../components/ServiceArtwork';
 import { SectionTitle, SparkleIcon } from '../components/SectionTitle';
 import { ThemeButton } from '../components/ThemeButton';
 import { RotatingStamp } from '../components/RotatingStamp';
 import { FinalCtaBanner } from '../components/FinalCtaBanner';
-import { RevealBlock } from '../components/RevealBlock';
 
 const MARQUEE_ITEMS = [
   'Web Application Development',
@@ -450,7 +449,7 @@ export function HomePage() {
 
             {/* Right About Copy + Bordered Box */}
             <div className="lg:col-span-6">
-              <RevealBlock>
+              <div>
                 <SectionTitle
                   eyebrow="Who We Are"
                   titlePrefix="Redefining Digital Engineering For"
@@ -474,7 +473,7 @@ export function HomePage() {
                 </div>
 
                 <ThemeButton label="Discover More" to="/about" />
-              </RevealBlock>
+              </div>
             </div>
           </div>
 
@@ -611,14 +610,7 @@ export function HomePage() {
                 key={service.slug}
                 className="group grid grid-cols-1 md:grid-cols-[42%_58%] bg-black border border-white/20 hover:border-[#88FF2A]/60 rounded-[40px] overflow-hidden transition-colors"
               >
-                <div className="bg-[#151414] md:rounded-[38px] m-2 flex flex-col items-center justify-center p-8 min-h-[220px] border border-white/10">
-                  <span className="w-16 h-16 rounded-full bg-black border border-white/15 text-[#88FF2A] group-hover:bg-[#88FF2A] group-hover:text-black flex items-center justify-center transition-colors mb-4">
-                    <ServiceIcon name={service.iconName} className="w-7 h-7" />
-                  </span>
-                  <span className="text-xs font-medium uppercase tracking-wider text-white/50 text-center">
-                    {service.category}
-                  </span>
-                </div>
+                <ServiceArtwork service={service} />
 
                 <div className="p-7 sm:p-10 flex flex-col justify-between">
                   <div>
