@@ -10,7 +10,7 @@ const POLICY_SECTIONS = [
   {
     code: '01',
     title: 'Information We Collect',
-    body: `When you submit a contact inquiry or Request for Proposal (RFP) through this website, ${BRAND.legalName} collects only the details you voluntarily provide—such as your name, work email address, organization name, role, and project scope notes.`,
+    body: `When you submit a contact inquiry or Request for Proposal (RFP) through this website, ${BRAND.name} collects only the details you voluntarily provide—such as your name, work email address, organization name, role, and project scope notes.`,
   },
   {
     code: '02',
@@ -49,7 +49,7 @@ export function PrivacyPolicyPage() {
       <PageBanner
         eyebrow="Legal"
         title="Privacy Policy"
-        description={`How ${BRAND.legalName} collects, processes, and protects information submitted through our website and project inquiry workflows.`}
+        description={`How ${BRAND.name} collects, processes, and protects information submitted through our website and project inquiry workflows.`}
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]}
       />
 

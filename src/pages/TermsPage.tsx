@@ -8,7 +8,7 @@ const TERMS_SECTIONS = [
   {
     code: '01',
     title: 'Informational Purpose & Conceptual Showcases',
-    body: `Materials published on the ${BRAND.legalName} website—including technical articles and illustrative architecture prototypes—are provided for informational evaluation. Conceptual showcases are explicitly labeled as illustrative prototypes and do not constitute client endorsements or guaranteed outcomes.`,
+    body: `Materials published on the ${BRAND.name} website—including technical articles and illustrative architecture prototypes—are provided for informational evaluation. Conceptual showcases are explicitly labeled as illustrative prototypes and do not constitute client endorsements or guaranteed outcomes.`,
   },
   {
     code: '02',
@@ -18,7 +18,7 @@ const TERMS_SECTIONS = [
   {
     code: '03',
     title: 'Intellectual Property',
-    body: `All website copy, architectural diagrams, and design materials published on this site remain the property of ${BRAND.legalName} unless explicitly stated otherwise.`,
+    body: `All website copy, architectural diagrams, and design materials published on this site remain the property of ${BRAND.name} unless explicitly stated otherwise.`,
   },
 ];
 
@@ -32,7 +32,7 @@ export function TermsPage() {
       <PageBanner
         eyebrow="Legal"
         title="Terms and Conditions"
-        description={`Terms governing informational use of the ${BRAND.legalName} website and inquiry services.`}
+        description={`Terms governing informational use of the ${BRAND.name} website and inquiry services.`}
         breadcrumbs={[{ label: 'Home', to: '/' }, { label: 'Terms and Conditions' }]}
       />
 

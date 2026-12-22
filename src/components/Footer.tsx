@@ -164,7 +164,7 @@ export function Footer() {
           {/* Bottom Legal Row */}
           <div className="py-7 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/50">
             <p>
-              &copy; {BRAND.copyrightYear} {BRAND.legalName}. All rights reserved.
+              &copy; {BRAND.copyrightYear} {BRAND.name}. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <Link to="/testimonials" className="hover:text-[#88FF2A] transition-colors">

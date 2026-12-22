@@ -5,8 +5,8 @@
  */
 export const BRAND = {
   name: 'The Apps Vertex',
+  canonicalOrigin: 'https://theappsvertex.com',
   wordmark: 'The Apps Vertex',
-  legalName: 'The Apps Vertex',
   rfpPrefix: 'TAV',
   tagline: 'Global Software Engineering & Digital Product Development Partner.',
   heroEyebrow: 'Global Software Engineering Partner',

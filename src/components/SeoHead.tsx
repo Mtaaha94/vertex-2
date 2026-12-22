@@ -29,7 +29,7 @@ export function SeoHead({
 }: SeoHeadProps) {
   useEffect(() => {
     document.title = title;
-    const origin = window.location.origin;
+    const origin = import.meta.env.PROD ? BRAND.canonicalOrigin : window.location.origin;
     const cleanPath = normalizePathname(path);
     const canonicalUrl = `${origin}${cleanPath === '/' ? '/' : cleanPath}`;
     const routeSeo = resolveRouteSeo(cleanPath);

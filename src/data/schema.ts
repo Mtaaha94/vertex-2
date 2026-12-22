@@ -158,7 +158,6 @@ export function buildSeoSchemaGraph(seo: RouteSeoMeta, baseUrl: string): Record<
       '@type': 'Organization',
       '@id': orgId,
       name: BRAND.name,
-      legalName: BRAND.legalName,
       description: BRAND.companyOverview,
       url: `${cleanOrigin}/`,
       logo: {

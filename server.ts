@@ -132,6 +132,7 @@ function escapeHtml(value: string): string {
 }
 
 function resolveBaseUrl(req: Request): string {
+  if (IS_PROD) return BRAND.canonicalOrigin;
   const rawProto = (req.headers['x-forwarded-proto'] as string) || req.protocol || 'http';
   const proto = rawProto.split(',')[0].trim();
   const rawHost =
