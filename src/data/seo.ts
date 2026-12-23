@@ -50,7 +50,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/services': {
     path: '/services',
-    title: `Custom Software & Cloud Services for International Businesses | ${BRAND.name}`,
+    title: `Software Development Services | ${BRAND.name}`,
     description: `Explore ${BRAND.name} engineering services across web applications, custom software, mobile apps, AI, enterprise ERP, cloud DevOps, and UI/UX.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [

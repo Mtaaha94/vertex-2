@@ -110,7 +110,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
         articleMeta: {
           headline: article.title,
           datePublished: article.isoDate,
-          dateModified: article.updatedIsoDate || article.isoDate,
+          dateModified: article.updatedIsoDate > article.isoDate ? article.updatedIsoDate : undefined,
           section: article.category,
         },
         faqItems: article.faqs,
@@ -256,7 +256,7 @@ export function buildSeoSchemaGraph(seo: RouteSeoMeta, baseUrl: string): Record<
       '@id': `${canonicalUrl}#article`,
       headline: seo.articleMeta.headline,
       datePublished: seo.articleMeta.datePublished,
-      dateModified: seo.articleMeta.dateModified || seo.articleMeta.datePublished,
+      ...(seo.articleMeta.dateModified ? { dateModified: seo.articleMeta.dateModified } : {}),
       articleSection: seo.articleMeta.section,
       description: seo.description,
       image: {

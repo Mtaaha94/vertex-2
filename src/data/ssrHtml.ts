@@ -354,6 +354,7 @@ function renderInsightDetailMain(slug: string): string {
   return `<main>
   <article>
     <h1>${esc(article.title)}</h1>
+    <p>By ${esc(article.attribution)} · Published <time datetime="${esc(article.isoDate)}">${esc(article.isoDate)}</time>${article.updatedIsoDate > article.isoDate ? ` · Updated <time datetime="${esc(article.updatedIsoDate)}">${esc(article.updatedIsoDate)}</time>` : ''}</p>
     ${featuredImageHtml}
     <p>${esc(article.excerpt)}</p>
     <section><h2>Direct Engineering Answer</h2><p>${article.directAnswerMarkdown ? renderInsightInline(article.directAnswerMarkdown) : esc(article.directAnswer)}</p>${article.leadParagraph ? `<p>${renderInsightInline(article.leadParagraph)}</p>` : ''}<ul>${takeawaysHtml}</ul></section>

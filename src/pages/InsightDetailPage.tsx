@@ -115,7 +115,10 @@ export function InsightDetailPage() {
               <div className="pt-5 border-t border-white/15 text-xs text-white/50 space-y-1">
                 <p className="text-white/75 font-medium">{article.attribution}</p>
                 <p>
-                  Published: {article.isoDate} · Updated: {article.updatedIsoDate}
+                  Published: <time dateTime={article.isoDate}>{article.isoDate}</time>
+                  {article.updatedIsoDate > article.isoDate && (
+                    <> · Updated: <time dateTime={article.updatedIsoDate}>{article.updatedIsoDate}</time></>
+                  )}
                 </p>
               </div>
             </aside>

@@ -84,7 +84,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-12-15',
     updatedIsoDate: '2026-12-15',
     readTime: '13 min read',
-    attribution: 'The Apps Vertex Engineering Editorial',
+    attribution: BRAND.name,
     excerpt: 'A practical comparison of two software delivery models, including budgeting, change control, team management, and a decision framework.',
     featuredImage: {
       src: '/images/insights/dedicated-development-team-vs-fixed-scope-agency.webp',
@@ -109,7 +109,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-11-10',
     updatedIsoDate: '2026-12-14',
     readTime: '6 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'Architectural patterns for keeping modern web applications fast, modular, and maintainable as teams and feature sets expand.',
     directAnswer:
@@ -194,7 +194,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-11-08',
     updatedIsoDate: '2026-12-14',
     readTime: '7 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'A pragmatic architectural comparison to help CTOs and product leads choose the right frontend stack for enterprise portals and SaaS products.',
     directAnswer:
@@ -264,7 +264,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-11-05',
     updatedIsoDate: '2026-12-14',
     readTime: '6 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'Essential practices for contract validation, idempotency, database pooling, and structured observability in production Node.js services.',
     directAnswer:
@@ -340,7 +340,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-11-03',
     updatedIsoDate: '2026-12-14',
     readTime: '5 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'Moving beyond novelty chatbots to deploy grounded document workflows, triage automation, and verifiable AI pipelines in operations.',
     directAnswer:
@@ -414,7 +414,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-10-29',
     updatedIsoDate: '2026-12-14',
     readTime: '8 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'Balancing modular monoliths, event-driven integrations, access governance, and incremental legacy modernization without operational disruption.',
     directAnswer:
@@ -481,7 +481,7 @@ export const INSIGHTS: InsightArticle[] = [
     isoDate: '2026-10-25',
     updatedIsoDate: '2026-12-14',
     readTime: '6 min read',
-    attribution: `${BRAND.name} Engineering Editorial`,
+    attribution: BRAND.name,
     excerpt:
       'How clean ingestion pipelines, tested transformation layers, and governed semantic models turn fragmented operational records into reliable reporting.',
     directAnswer:
