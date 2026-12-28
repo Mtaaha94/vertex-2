@@ -481,15 +481,14 @@ async function startServer(): Promise<void> {
     next();
   });
 
-  app.get('/api/health', async (_req, res) => {
-    const healthy = await isMongoHealthy();
-    res.status(healthy ? 200 : 503).json({
-      ok: healthy,
-      status: healthy ? 'healthy' : 'unhealthy',
-      brand: BRAND.name,
-      timestamp: new Date().toISOString(),
-    });
+  app.get('/health', (_req, res) => {
+  res.status(200).json({
+    ok: true,
+    status: 'healthy',
+    brand: BRAND.name,
+    timestamp: new Date().toISOString(),
   });
+});
   app.get('/api/booking-config', (_req, res) => {
     res.json({
       contactBookingUrl: process.env.CONTACT_BOOKING_URL || '',
@@ -497,10 +496,16 @@ async function startServer(): Promise<void> {
       rfpBookingUrl: process.env.RFP_BOOKING_URL || '',
     });
   });
-  app.get('/health', async (_req, res) => {
-    const healthy = await isMongoHealthy();
-    res.status(healthy ? 200 : 503).json({ ok: healthy, status: healthy ? 'healthy' : 'unhealthy' });
+  app.get('/api/health', async (_req, res) => {
+  const healthy = await isMongoHealthy();
+
+  res.status(healthy ? 200 : 503).json({
+    ok: healthy,
+    status: healthy ? 'healthy' : 'unhealthy',
+    brand: BRAND.name,
+    timestamp: new Date().toISOString(),
   });
+});
 
   app.post('/api/contact', async (req, res) => {
     try {

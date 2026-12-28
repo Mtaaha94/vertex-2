@@ -12,7 +12,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:security": "node --test tests/security-remediation.test.mjs",
-    "test": "node --test"
+    "test": "tsx --test"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

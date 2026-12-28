@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { SERVICES } from '../data/services';
 import { INSIGHTS } from '../data/insights';
@@ -59,6 +59,17 @@ export function Footer() {
                 >
                   <span>Contact Us</span>
                 </Link>
+                <div className="flex items-center gap-2" aria-label="Social media links">
+                <a href="https://www.facebook.com/theappsvertex" target="_blank" rel="noopener noreferrer" aria-label="The Apps Vertex on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 hover:border-[#88FF2A] hover:bg-[#88FF2A] hover:text-black transition-colors">
+                  <Facebook className="h-5 w-5" />
+                </a>
+                <a href="https://www.instagram.com/theappsvertex/" target="_blank" rel="noopener noreferrer" aria-label="The Apps Vertex on Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 hover:border-[#88FF2A] hover:bg-[#88FF2A] hover:text-black transition-colors">
+                  <Instagram className="h-5 w-5" />
+                </a>
+                <a href="https://www.linkedin.com/company/theappsvertex/" target="_blank" rel="noopener noreferrer" aria-label="The Apps Vertex on LinkedIn" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/70 hover:border-[#88FF2A] hover:bg-[#88FF2A] hover:text-black transition-colors">
+                  <Linkedin className="h-5 w-5" />
+                </a>
+                </div>
               </div>
             </div>
 
