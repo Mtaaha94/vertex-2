@@ -32,16 +32,16 @@ const isTestimonialsEmpty = VERIFIED_TESTIMONIALS.length === 0;
 export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/': {
     path: '/',
-    title: `${BRAND.name} | Custom Software & Digital Engineering`,
+    title: `${BRAND.name} | Custom Software, Web & AI Development`,
     description:
-      'The Apps Vertex designs, builds, and scales custom web platforms, enterprise ERP, cloud DevOps, mobile apps, and applied AI for global teams.',
+      'The Apps Vertex is a global software engineering partner building custom software, web and mobile apps, AI/ML solutions, enterprise platforms, and scalable digital products.',
     ogType: 'website',
     robotsDirective: 'index, follow',
   },
   '/about': {
     path: '/about',
-    title: `About ${BRAND.name} | Engineering Philosophy & Delivery`,
-    description: `Learn how ${BRAND.name} partners with CTOs, founders, and enterprise leaders across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, and Oman.`,
+    title: `About ${BRAND.name} | Company, Founder & Engineering`,
+    description: `Meet ${BRAND.name}, a global software engineering and digital product development partner founded by Muhammad Taaha, serving businesses across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and worldwide.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -51,7 +51,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/services': {
     path: '/services',
     title: `Software Development Services | ${BRAND.name}`,
-    description: `Explore ${BRAND.name} engineering services across web applications, custom software, mobile apps, AI, enterprise ERP, cloud DevOps, and UI/UX.`,
+    description: `Explore web apps, custom software, mobile apps, AI/ML, ERP, UI/UX, backend APIs, data engineering, cloud DevOps, blockchain, and computer vision from ${BRAND.name}.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -152,8 +152,8 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/contact': {
     path: '/contact',
-    title: `Contact ${BRAND.name} | Technical Architecture Inquiry`,
-    description: `Contact ${BRAND.name} engineering leadership to discuss custom software builds, enterprise platform modernization, or architecture consulting.`,
+    title: `Contact ${BRAND.name} | Software Development & Project Inquiries`,
+    description: `Contact The Apps Vertex at info@theappsvertex.com to discuss custom software, web and mobile apps, AI/ML, enterprise systems, and digital product development.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },

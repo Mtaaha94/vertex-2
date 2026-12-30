@@ -7,6 +7,12 @@ export const BRAND = {
   name: 'The Apps Vertex',
   canonicalOrigin: 'https://theappsvertex.com',
   wordmark: 'The Apps Vertex',
+  founderName: 'Muhammad Taaha',
+  socialProfiles: [
+    'https://www.facebook.com/theappsvertex',
+    'https://www.instagram.com/theappsvertex/',
+    'https://www.linkedin.com/company/theappsvertex/',
+  ],
   rfpPrefix: 'TAV',
   tagline: 'Global Software Engineering & Digital Product Development Partner.',
   heroEyebrow: 'Global Software Engineering Partner',
@@ -46,7 +52,7 @@ export const BRAND = {
    * Verified contact details only. Keep null unless verified operational addresses/numbers exist.
    */
   verifiedContact: {
-    email: null as string | null,
+    email: 'info@theappsvertex.com' as string | null,
     phone: null as string | null,
     address: null as string | null,
   },
