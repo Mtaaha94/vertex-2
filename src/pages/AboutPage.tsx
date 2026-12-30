@@ -300,7 +300,7 @@ export function AboutPage() {
                 {BRAND.founderName} founded {BRAND.name} to help businesses turn complex requirements into dependable software products. The company focuses on web and mobile applications, custom software, AI/ML, enterprise platforms, APIs, data, cloud engineering, blockchain, and computer vision.
               </p>
               <p className="text-sm text-white/60 leading-relaxed">
-                {BRAND.name} collaborates remotely with clients across {BRAND.targetMarkets.slice(0, 7).join(', ')} and other global markets.
+                {BRAND.name} serves businesses across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and other global markets.
               </p>
             </div>
             <div className="lg:col-span-4 lg:border-l lg:border-white/15 lg:pl-8 space-y-3">
