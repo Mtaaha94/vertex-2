@@ -69,10 +69,10 @@ export function Header() {
         to: `/services/${s.slug}`,
       })),
       ...SHOWCASE_PROJECTS.map((p) => ({
-        title: `${p.name} — ${p.subtitle}`,
-        meta: `Architecture Showcase · ${p.category}`,
-        to: `/projects/${p.slug}`,
-      })),
+  title: `${p.name} — ${p.subtitle}`,
+  meta: `${p.projectType === 'selected-work' ? 'Selected Project Work' : 'Illustrative Architecture Prototype'} · ${p.category}`,
+  to: `/projects/${p.slug}`,
+})),
       ...INSIGHTS.map((a) => ({
         title: a.title,
         meta: `Insight · ${a.category}`,

@@ -221,8 +221,7 @@ const PROJECT_FILTERS = [
 export function HomePage() {
   const [activeTechDomainId, setActiveTechDomainId] = useState<string>(TECHNOLOGIES_BY_DOMAIN[0].id);
   const [servicePage, setServicePage] = useState(0);
-  const [activeProjectCategory, setActiveProjectCategory] =
-    useState<(typeof PROJECT_FILTERS)[number]>('All');
+  const [activeProjectCategory, setActiveProjectCategory] = useState<string>('All');
   const [commitmentIdx, setCommitmentIdx] = useState(0);
 
   const seo = STATIC_ROUTE_SEO['/'];
@@ -799,9 +798,10 @@ export function HomePage() {
               />
 
               <p className="text-sm sm:text-base text-white/60 leading-relaxed">
-                Each showcase below is an illustrative architecture prototype built to demonstrate
-                domain modeling and engineering rigor.
-              </p>
+  Explore selected software project work alongside illustrative architecture
+  prototypes, covering business platforms, mobile applications, marketplaces,
+  and custom software engineering.
+</p>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 {PROJECT_FILTERS.map((cat) => (
@@ -846,8 +846,8 @@ export function HomePage() {
                       className="block rounded-[40px] overflow-hidden border border-white/15 mb-6"
                     >
                       <MediaFrame
-                        src={SITE_MEDIA.projects[project.mediaKey]}
-                        alt={`${project.name} — ${project.subtitle} architecture prototype`}
+                        src={project.mediaKey ? SITE_MEDIA.projects[project.mediaKey] : ""}
+                        alt={`${project.name} — ${project.subtitle} project preview`}
                         className="aspect-[4/4.2]"
                         imgClassName="transition-transform duration-500 group-hover:scale-[1.04]"
                       />

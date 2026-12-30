@@ -47,6 +47,7 @@ export const SITE_MEDIA = {
     width: 896,
     height: 1200,
   } satisfies MediaAsset,
+  
   projects: {
     agritrade: {
       src: projectAgritradeJpg,
@@ -66,7 +67,40 @@ export const SITE_MEDIA = {
       width: 1376,
       height: 768,
     } satisfies MediaAsset,
+    rowanVocational: {
+      src: '/images/projects/rowan-vocational/main.jpg',
+      width: 544,
+      height: 544,
+    } satisfies MediaAsset,
+    oxmotive: {
+      src: '/images/projects/oxmotive/main.jpg',
+      width: 544,
+      height: 544,
+    } satisfies MediaAsset,
+    brooksHub: {
+      src: '/images/projects/brooks-hub/main.jpg',
+      width: 544,
+      height: 544,
+    } satisfies MediaAsset,
+    familyHop: {
+      src: '/images/projects/familyhop/main.jpg',
+      width: 544,
+      height: 544,
+    } satisfies MediaAsset,
+    ptlExchange: {
+      src: '/images/projects/ptl-exchange/main.jpg',
+      width: 544,
+      height: 544,
+    } satisfies MediaAsset,
+    fashionPass: {
+      src: '/images/projects/fashionpass/main.jpg',
+      width: 768,
+      height: 292,
+    } satisfies MediaAsset,
   },
+  
+
+  
   insightEditorial: {
     src: insightSystemsJpg,
     webpSrc: insightSystemsWebp,

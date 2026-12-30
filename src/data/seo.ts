@@ -90,8 +90,8 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/projects': {
     path: '/projects',
-    title: `Architecture Showcases & Prototypes | ${BRAND.name}`,
-    description: `Explore illustrative architecture prototypes from ${BRAND.name} across agricultural trading, field safety compliance, and fleet telematics.`,
+    title: `Selected Software Projects & Engineering Showcases | ${BRAND.name}`,
+    description: `Explore selected software project work and illustrative architecture prototypes across inventory management, automotive CRM, digital learning, marketplaces, freight, and digital product engineering.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },

@@ -94,7 +94,7 @@ function renderFooterHtml(): string {
       <li><a href="/technology">Technology</a></li>
       <li><a href="/industries">Industries</a></li>
       <li><a href="/solutions">Solutions</a></li>
-      <li><a href="/projects">Architecture Prototypes</a></li>
+      <li><a href="/projects">Selected Projects &amp; Engineering Showcases</a></li>
       <li><a href="/pricing">Engagement Models</a></li>
       <li><a href="/faq">Engineering FAQ</a></li>
       <li><a href="/insights">Engineering Insights</a></li>
@@ -156,7 +156,7 @@ function renderHomeMain(): string {
     <ul>${servicesHtml}</ul>
   </section>
   <section>
-    <h2>Illustrative Architecture Prototypes</h2>
+    <h2>Selected Software Projects &amp; Engineering Showcases</h2>
     ${projectsHtml}
   </section>
   <section>
@@ -369,35 +369,72 @@ function renderInsightDetailMain(slug: string): string {
   </article>
 </main>`;
 }
-
 function renderProjectsIndexMain(): string {
   const list = SHOWCASE_PROJECTS.map(
     (p) =>
-      `<article><h2><a href="/projects/${esc(p.slug)}">${esc(p.name)} — ${esc(p.subtitle)}</a></h2><p>${esc(p.classification)}</p><p>${esc(p.shortDescription)}</p></article>`
+      `<article>
+        <h2><a href="/projects/${esc(p.slug)}">${esc(p.name)} — ${esc(p.subtitle)}</a></h2>
+        <p>${esc(p.classification)}</p>
+        <p>${esc(p.shortDescription)}</p>
+      </article>`
   ).join('');
+
   return `<main>
-  <h1>Architectural Prototypes &amp; Software Showcases.</h1>
-  <p>Illustrative concepts demonstrating ${esc(BRAND.name)} engineering discipline across trading, field safety compliance, and fleet telematics.</p>
-  ${list}
-</main>`;
+    <h1>Selected Software Projects &amp; Engineering Showcases.</h1>
+    <p>Explore selected software project work and illustrative architecture prototypes across inventory management, automotive CRM, digital learning, marketplaces, freight, and digital product engineering.</p>
+    ${list}
+  </main>`;
 }
 
 function renderProjectDetailMain(slug: string): string {
   const project = SHOWCASE_PROJECTS.find((p) => p.slug === slug);
   if (!project) return renderNotFoundMain();
 
+  const selectedWork = project.projectType === 'selected-work';
+
+  const selectedSections = `
+  ${project.problemStatement ? `<h2>Project Challenges</h2><p>${esc(project.problemStatement)}</p>` : ''}
+  ${project.keyFeatures?.length ? `<h2>Key Features &amp; Capabilities</h2><ul>${project.keyFeatures.map((feature) => `<li>${esc(feature)}</li>`).join('')}</ul>` : ''}
+  ${project.workflow?.length ? `<h2>How the Platform Works</h2><ol>${project.workflow.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
+  ${project.technologyStack?.length ? `<h2>Technology Stack</h2>${project.technologyStack.map((group) => `<section><h3>${esc(group.category)}</h3><p>${group.items.map((item) => esc(item)).join(', ')}</p></section>`).join('')}` : ''}
+  ${project.period || project.location || project.role || project.engagement ? `<h2>Project Information</h2><ul>
+    ${project.period ? `<li>Period: ${esc(project.period)}</li>` : ''}
+    ${project.location ? `<li>Location: ${esc(project.location)}</li>` : ''}
+    ${project.role ? `<li>Role: ${esc(project.role)}</li>` : ''}
+    ${project.engagement ? `<li>Engagement: ${esc(project.engagement)}</li>` : ''}
+  </ul>` : ''}
+  `;
+
+  const prototypeSections = `
+  ${project.architecturalGoals.length ? `<h2>Architectural Goals</h2><ul>${project.architecturalGoals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}
+  ${project.systemModules.length ? `<h2>Core System Modules</h2>${project.systemModules.map((m) => `<div><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p></div>`).join('')}` : ''}
+  ${project.technicalDecisions.length ? `<h2>Technical Architecture Decisions</h2><ul>${project.technicalDecisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+  `;
+
   return `<main>
   <h1>${esc(project.name)} — ${esc(project.subtitle)}</h1>
   <p>${esc(project.classification)}</p>
   <p>${esc(project.overview)}</p>
-  <h2>Architectural Goals</h2>
-  <ul>${project.architecturalGoals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
-  <h2>Core System Modules</h2>
-  ${project.systemModules.map((m) => `<div><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p></div>`).join('')}
-  <h2>Technical Architecture Decisions</h2>
-  <ul>${project.technicalDecisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+  ${selectedWork ? selectedSections : prototypeSections}
 </main>`;
 }
+
+// function renderProjectDetailMain(slug: string): string {
+//   const project = SHOWCASE_PROJECTS.find((p) => p.slug === slug);
+//   if (!project) return renderNotFoundMain();
+
+//   return `<main>
+//   <h1>${esc(project.name)} — ${esc(project.subtitle)}</h1>
+//   <p>${esc(project.classification)}</p>
+//   <p>${esc(project.overview)}</p>
+//   <h2>Architectural Goals</h2>
+//   <ul>${project.architecturalGoals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
+//   <h2>Core System Modules</h2>
+//   ${project.systemModules.map((m) => `<div><h3>${esc(m.title)}</h3><p>${esc(m.description)}</p></div>`).join('')}
+//   <h2>Technical Architecture Decisions</h2>
+//   <ul>${project.technicalDecisions.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+// </main>`;
+// }
 
 function renderTeamMain(): string {
   const list = ENGINEERING_DISCIPLINES.map(
