@@ -15,7 +15,7 @@ const env = {
   NODE_ENV: mode === 'production' ? 'production' : 'development',
 };
 
-const child = spawn(process.execPath, mode === 'development' ? ['--watch', 'server.ts'] : ['server.ts'], {
+const child = spawn(process.execPath, mode === 'development' ? ['--import', 'tsx', '--watch', 'server.ts'] : ['server.ts'], {
   cwd: rootDir,
   env,
   stdio: 'inherit',
