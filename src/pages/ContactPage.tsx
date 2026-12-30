@@ -112,6 +112,13 @@ export function ContactPage() {
                 Share a brief overview of what you are building or modernizing. Inquiries go
                 directly into our engineering review queue for architecture and scope assessment.
               </p>
+              <div className="rounded-[24px] border border-[#88FF2A]/30 bg-[#151414] p-6 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#88FF2A]">Official Email</p>
+                <a href={`mailto:${BRAND.verifiedContact.email}`} className="text-base font-medium text-white hover:text-[#88FF2A] transition-colors">
+                  {BRAND.verifiedContact.email}
+                </a>
+                <p className="text-xs text-white/55">For project inquiries, service questions, and business communication.</p>
+              </div>
             </div>
 
             <div className="bg-[#151414] border border-white/15 rounded-[36px] p-8 space-y-5">

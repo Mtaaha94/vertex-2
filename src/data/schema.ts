@@ -160,6 +160,13 @@ export function buildSeoSchemaGraph(seo: RouteSeoMeta, baseUrl: string): Record<
       name: BRAND.name,
       description: BRAND.companyOverview,
       url: `${cleanOrigin}/`,
+      founder: { '@type': 'Person', name: BRAND.founderName },
+      ...(BRAND.verifiedContact.email ? { email: BRAND.verifiedContact.email } : {}),
+      sameAs: BRAND.socialProfiles,
+      areaServed: BRAND.targetCountriesSchema.map((country) => ({
+        '@type': 'Country',
+        name: country,
+      })),
       logo: {
         '@type': 'ImageObject',
         url: logoUrl,

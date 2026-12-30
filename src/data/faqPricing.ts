@@ -321,5 +321,21 @@ export const HOME_DIRECT_ANSWERS: DirectAnswerQa[] = [
     linkLabel: 'Review Delivery Principles',
     linkTo: '/about',
   },
+  {
+    id: 'home-qa-8',
+    question: 'Where is The Apps Vertex located?',
+    answer:
+      'The Apps Vertex works remotely with businesses across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and other global markets. A public office address is not currently listed. For company location and business inquiries, contact info@theappsvertex.com.',
+    linkLabel: 'Contact The Apps Vertex',
+    linkTo: '/contact',
+  },
+  {
+    id: 'home-qa-9',
+    question: 'How can I contact The Apps Vertex?',
+    answer:
+      'You can contact The Apps Vertex through the official website at https://theappsvertex.com or email info@theappsvertex.com. Use the Contact page or Start a Project form to share your requirements.',
+    linkLabel: 'Contact Us',
+    linkTo: '/contact',
+  },
 ];
 

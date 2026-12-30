@@ -290,6 +290,37 @@ export function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-black text-white py-20 border-t border-white/15">
+        <div className="max-w-[1350px] mx-auto px-5 sm:px-8">
+          <div className="bg-[#151414] border border-[#88FF2A]/30 rounded-[32px] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#88FF2A]">Company Leadership</p>
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">Founded by {BRAND.founderName}</h2>
+              <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                {BRAND.founderName} founded {BRAND.name} to help businesses turn complex requirements into dependable software products. The company focuses on web and mobile applications, custom software, AI/ML, enterprise platforms, APIs, data, cloud engineering, blockchain, and computer vision.
+              </p>
+              <p className="text-sm text-white/60 leading-relaxed">
+                {BRAND.name} serves businesses across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and other global markets.
+              </p>
+            </div>
+            <div className="lg:col-span-4 lg:border-l lg:border-white/15 lg:pl-8 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#88FF2A]">Official Website & Contact</p>
+              <a href={BRAND.canonicalOrigin} className="block text-white hover:text-[#88FF2A] transition-colors">theappsvertex.com</a>
+              {BRAND.verifiedContact.email && (
+                <a href={`mailto:${BRAND.verifiedContact.email}`} className="block text-white hover:text-[#88FF2A] transition-colors">{BRAND.verifiedContact.email}</a>
+              )}
+              <div className="flex flex-wrap gap-3 pt-2">
+                {BRAND.socialProfiles.map((url) => (
+                  <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#88FF2A] hover:underline">
+                    {url.includes('linkedin.com') ? 'LinkedIn' : url.includes('instagram.com') ? 'Instagram' : 'Facebook'}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <FinalCtaBanner />
     </>
   );
