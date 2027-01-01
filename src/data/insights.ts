@@ -1,6 +1,7 @@
 import { BRAND } from '../config/brand.ts';
 import type { MediaAsset } from './media.ts';
 import { ARTICLE_01_CONTENT } from './article01Content.ts';
+import { ARTICLE_02_CONTENT } from './article02Content.ts';
 
 export interface InsightComparisonTable {
   caption: string;
@@ -94,9 +95,36 @@ export const INSIGHTS: InsightArticle[] = [
     },
     bodyTableCaption: 'Dedicated team vs fixed scope: detailed comparison',
     ...ARTICLE_01_CONTENT,
-    relatedSlugs: [],
+    relatedSlugs: ['dedicated-development-team-vs-freelance-developer'],
     relatedServiceSlugs: ['custom-software'],
     references: [],
+  },
+  {
+    slug: 'dedicated-development-team-vs-freelance-developer',
+    title: 'Dedicated Development Team vs Freelancers: Which Fits Your Product?',
+    seoTitle: 'Dedicated Team vs Freelancers | The Apps Vertex',
+    seoDescription: 'Compare dedicated development teams and freelance developers on cost, continuity, management, quality, and project fit. Choose the right model for your roadmap.',
+    category: 'Enterprise Architecture',
+    publishedLabel: 'January 2027',
+    isoDate: '2027-01-02',
+    updatedIsoDate: '2027-01-02',
+    readTime: '9 min read',
+    attribution: BRAND.name,
+    excerpt: 'A practical comparison of dedicated engineering teams and freelance developers, including cost, continuity, management responsibility, and when each model makes sense.',
+    featuredImage: {
+      src: '/images/insights/dedicated-team-vs-freelance-developer.svg',
+      width: 1200,
+      height: 675,
+      alt: 'A dark, green-accented illustration contrasts a collaborative software development team on the left with one freelance developer working independently on the right.',
+    },
+    ...ARTICLE_02_CONTENT,
+    relatedSlugs: ['dedicated-development-team-vs-fixed-scope-agency', 'building-scalable-web-applications'],
+    relatedServiceSlugs: ['custom-software', 'backend-api-development'],
+    references: [
+      { label: 'NIST — Secure Software Development Framework (SSDF)', url: 'https://csrc.nist.gov/Projects/ssdf' },
+      { label: 'GitHub Docs — About protected branches', url: 'https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches' },
+      { label: 'GitHub Docs — About code owners', url: 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners' },
+    ],
   },
   {
     slug: 'building-scalable-web-applications',
