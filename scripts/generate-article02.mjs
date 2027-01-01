@@ -21,4 +21,11 @@ const sections = [...bodyMarkdown.matchAll(/^## (.+)$/gm)].map((match) => ({
 if (articleTakeaways.length !== 5 || faqs.length !== 6 || sections.length < 10) throw new Error('Article 02 content structure is incomplete');
 
 const content = { directAnswer: intro[0].replace(/\*\*/g, ''), directAnswerMarkdown: intro[0], leadParagraph: intro[1], articleTakeaways, bodyMarkdown, sections, faqs };
-writeFileSync('src/data/article02Content.ts', \`// Generated from docs/seo/drafts/ARTICLE-02-DEDICATED-TEAM-VS-FREELANCE-DEVELOPER.md.\\n// Run node scripts/generate-article02.mjs after approved editorial changes.\\nimport type { InsightArticle } from './insights.ts';\\nexport const ARTICLE_02_CONTENT = \${JSON.stringify(content, null, 2)} as Pick<InsightArticle, 'directAnswer' | 'directAnswerMarkdown' | 'leadParagraph' | 'articleTakeaways' | 'bodyMarkdown' | 'sections' | 'faqs'>;\\n\`);
+const output = [
+  '// Generated from docs/seo/drafts/ARTICLE-02-DEDICATED-TEAM-VS-FREELANCE-DEVELOPER.md.',
+  '// Run node scripts/generate-article02.mjs after approved editorial changes.',
+  "import type { InsightArticle } from './insights.ts';",
+  'export const ARTICLE_02_CONTENT = ' + JSON.stringify(content, null, 2) + " as Pick<InsightArticle, 'directAnswer' | 'directAnswerMarkdown' | 'leadParagraph' | 'articleTakeaways' | 'bodyMarkdown' | 'sections' | 'faqs'>;",
+  '',
+].join('\n');
+writeFileSync('src/data/article02Content.ts', output);
