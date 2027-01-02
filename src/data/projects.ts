@@ -55,7 +55,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     slug: 'rowan-vocational-warehouse-management-system',
     name: 'Rowan Vocational',
     subtitle: 'Warehouse Management System',
-    seoTitle: `Rowan Vocational Warehouse Management System | ${BRAND.name}`,
+    seoTitle: `Rowan Vocational WMS | ${BRAND.name}`,
     seoDescription:
       'Explore a warehouse management system covering inventory, purchase orders, shipments, storage locations, barcode scanning and bill of materials tracking.',
     category: 'Inventory & Operations',
@@ -356,7 +356,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     slug: 'fashionpass-fashion-rental-subscription-platform',
     name: 'FashionPass',
     subtitle: 'Fashion Rental & Subscription E-commerce Platform',
-    seoTitle: `FashionPass Fashion Rental & Subscription Platform | ${BRAND.name}`,
+    seoTitle: `FashionPass Rental Platform | ${BRAND.name}`,
     seoDescription:
       'An independent freelance end-to-end development project for a fashion rental and subscription e-commerce platform, completed between 2019 and 2021.',
     category: 'Fashion & Commerce',
