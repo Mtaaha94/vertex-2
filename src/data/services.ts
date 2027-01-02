@@ -52,7 +52,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'web-development',
     title: 'Web Application Development',
     shortTitle: 'Web Applications',
-    seoTitle: `Web Application Development Services & SaaS Platforms | ${BRAND.name}`,
+    seoTitle: `Web App Development & SaaS | ${BRAND.name}`,
     seoDescription:
       'Web application development services for React, Next.js, and Angular SaaS products, B2B portals, and enterprise platforms.',
     h1Title: 'Web Application Development for SaaS & Enterprise Portals',
@@ -234,7 +234,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'mobile-development',
     title: 'Mobile Application Development',
     shortTitle: 'Mobile Apps',
-    seoTitle: `Mobile App Development Services: iOS & Android | ${BRAND.name}`,
+    seoTitle: `Mobile App Development | iOS & Android | ${BRAND.name}`,
     seoDescription:
       'Mobile app development services using React Native, Flutter, Kotlin, and Swift for iOS, Android, offline workflows, and secure API integration.',
     h1Title: 'iOS & Android Mobile Application Development',
@@ -422,7 +422,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'enterprise-software',
     title: 'Enterprise Software & ERP',
     shortTitle: 'Enterprise & ERP',
-    seoTitle: `Enterprise Software & ERP Development Services | ${BRAND.name}`,
+    seoTitle: `Enterprise Software & ERP | ${BRAND.name}`,
     seoDescription:
       'Modular enterprise software and custom ERP engineering with granular RBAC, audit logs, legacy integration bridges, and multi-entity governance.',
     h1Title: 'Enterprise Software & Custom ERP Platform Engineering',
@@ -605,7 +605,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'backend-api-development',
     title: 'Backend & API Engineering',
     shortTitle: 'Backend & APIs',
-    seoTitle: `Backend & API Development Services | Node.js & FastAPI | ${BRAND.name}`,
+    seoTitle: `Backend & API Development | ${BRAND.name}`,
     seoDescription:
       'Fault-tolerant Node.js, NestJS, and FastAPI backend engineering, versioned REST and GraphQL APIs, event queues, and secure third-party integrations.',
     h1Title: 'Backend Systems & High-Reliability API Engineering',
@@ -788,7 +788,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'cloud-devops',
     title: 'Cloud & DevOps Engineering',
     shortTitle: 'Cloud & DevOps',
-    seoTitle: `Cloud & DevOps Engineering Services | AWS & CI/CD | ${BRAND.name}`,
+    seoTitle: `Cloud & DevOps Services | ${BRAND.name}`,
     seoDescription:
       'AWS cloud architecture, Terraform infrastructure-as-code, Docker and Kubernetes orchestration, and automated zero-downtime CI/CD delivery pipelines.',
     h1Title: 'Cloud Infrastructure & DevOps Automation Engineering',
@@ -968,7 +968,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'computer-vision',
     title: 'Computer Vision Systems',
     shortTitle: 'Computer Vision',
-    seoTitle: `Computer Vision Development Services | Object Detection & OCR | ${BRAND.name}`,
+    seoTitle: `Computer Vision & OCR Development | ${BRAND.name}`,
     seoDescription:
       'Production computer vision pipelines for automated visual inspection, safety compliance monitoring, OCR extraction, and edge-to-cloud inference.',
     h1Title: 'Computer Vision Systems for Visual & Field Operations',
