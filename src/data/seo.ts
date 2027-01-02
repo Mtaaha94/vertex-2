@@ -34,14 +34,14 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
     path: '/',
     title: `${BRAND.name} | Custom Software, Web & AI Development`,
     description:
-      'The Apps Vertex is a global software engineering partner building custom software, web and mobile apps, AI/ML solutions, enterprise platforms, and scalable digital products.',
+      'Global software partner for custom software, web apps, mobile apps, AI and enterprise platforms.',
     ogType: 'website',
     robotsDirective: 'index, follow',
   },
   '/about': {
     path: '/about',
     title: `About ${BRAND.name} | Company, Founder & Engineering`,
-    description: `Meet ${BRAND.name}, a global software engineering and digital product development partner founded by Muhammad Taaha, serving businesses across the USA, UK, UAE, Saudi Arabia, Qatar, Bahrain, Oman, and worldwide.`,
+    description: `Meet ${BRAND.name}, a software engineering partner building digital products for businesses worldwide.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -51,7 +51,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/services': {
     path: '/services',
     title: `Software Development Services | ${BRAND.name}`,
-    description: `Explore web apps, custom software, mobile apps, AI/ML, ERP, UI/UX, backend APIs, data engineering, cloud DevOps, blockchain, and computer vision from ${BRAND.name}.`,
+    description: `Explore custom software, web and mobile apps, AI, ERP, APIs, data, cloud and design services.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -61,7 +61,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/technology': {
     path: '/technology',
     title: `Technology Stack & Engineering Platforms | ${BRAND.name}`,
-    description: `Explore verified technologies at ${BRAND.name}, including React Native, Flutter, Android, iOS, React, Next.js, Node.js, Python, FastAPI, AWS, Docker, and CI/CD.`,
+    description: `Explore our software stack: React, Next.js, Node.js, Python, AWS, Docker and mobile technologies.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -71,7 +71,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   '/industries': {
     path: '/industries',
     title: `Industry Software Development Services | ${BRAND.name}`,
-    description: `Explore software development capabilities for Healthcare, FinTech, Logistics, Manufacturing, Retail, and Education, plus an overview of additional target sectors.`,
+    description: `Explore software solutions for healthcare, finance, logistics, manufacturing, retail and education.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -90,8 +90,8 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/projects': {
     path: '/projects',
-    title: `Selected Software Projects & Engineering Showcases | ${BRAND.name}`,
-    description: `Explore selected software project work and illustrative architecture prototypes across inventory management, automotive CRM, digital learning, marketplaces, freight, and digital product engineering.`,
+    title: `Software Projects & Case Studies | ${BRAND.name}`,
+    description: `Explore software projects in warehouse management, automotive CRM, learning, marketplaces and freight.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -152,7 +152,7 @@ export const STATIC_ROUTE_SEO: Record<string, RouteSeoMeta> = {
   },
   '/contact': {
     path: '/contact',
-    title: `Contact ${BRAND.name} | Software Development & Project Inquiries`,
+    title: `Contact ${BRAND.name} | Software Projects`,
     description: `Contact The Apps Vertex at info@theappsvertex.com to discuss custom software, web and mobile apps, AI/ML, enterprise systems, and digital product development.`,
     robotsDirective: 'index, follow',
     breadcrumbs: [
