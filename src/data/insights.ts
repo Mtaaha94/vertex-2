@@ -112,10 +112,10 @@ export const INSIGHTS: InsightArticle[] = [
     attribution: BRAND.name,
     excerpt: 'A practical comparison of dedicated engineering teams and freelance developers, including cost, continuity, management responsibility, and when each model makes sense.',
     featuredImage: {
-      src: '/images/insights/dedicated-team-vs-freelance-developer.svg',
+      src: '/images/insights/dedicated-team-vs-dedicated-developer.jpg',
       width: 1200,
       height: 675,
-      alt: 'A dark, green-accented illustration contrasts a collaborative software development team on the left with one freelance developer working independently on the right.',
+      alt: 'A dark, lime-accented comparison showing one dedicated software developer on one side and a collaborative software development team on the other.',
     },
     ...ARTICLE_02_CONTENT,
     relatedSlugs: ['dedicated-development-team-vs-fixed-scope-agency', 'building-scalable-web-applications'],
